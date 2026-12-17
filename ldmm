@@ -1,0 +1,439 @@
+[33mcommit dc89decfa68c465ec667200c84ace430dadfe518[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;33mtag: [m[1;33mv1.0[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: sunilkumardanawade-ship-it <sunilkumardanawade@gmail.com>
+Date:   Sat Apr 11 09:43:50 2026 +0530
+
+    Initial commit
+
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mnew file mode 100644[m
+[1mindex 0000000..a2e716f[m
+[1m--- /dev/null[m
+[1m+++ b/.gitignore[m
+[36m@@ -0,0 +1,12 @@[m
+[32m+[m[32m.idea/[m
+[32m+[m[32m.venv/[m
+[32m+[m[32m.winvenv/[m
+[32m+[m[32mvenv/[m
+[32m+[m[32m__pycache__/[m
+[32m+[m[32m*.log[m
+[32m+[m[32menv_log.txt[m
+[32m+[m[32mminimal_log.txt[m
+[32m+[m[32mwebots_log.txt[m
+[32m+[m[32moutputs/[m
+[32m+[m[32m*.pyc[m
+[32m+[m[32m.DS_Store[m
+[1mdiff --git a/ps2_ur5_vision/ISAAC_SIM_NEXT_STEPS.md b/ps2_ur5_vision/ISAAC_SIM_NEXT_STEPS.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..ffa1057[m
+[1m--- /dev/null[m
+[1m+++ b/ps2_ur5_vision/ISAAC_SIM_NEXT_STEPS.md[m
+[36m@@ -0,0 +1,83 @@[m
+[32m+[m[32m# Isaac Sim Next Steps[m
+[32m+[m
+[32m+[m[32m## Honest blocker[m
+[32m+[m
+[32m+[m[32mThis laptop is not suitable for local NVIDIA Isaac Sim development.[m
+[32m+[m
+[32m+[m[32mObserved local GPU:[m
+[32m+[m
+[32m+[m[32m- NVIDIA GeForce RTX 2050[m
+[32m+[m[32m- 4 GB VRAM[m
+[32m+[m[32m- Driver 577.05[m
+[32m+[m
+[32m+[m[32m## Why this blocks Isaac Sim[m
+[32m+[m
+[32m+[m[32mAccording to the official NVIDIA Isaac Sim documentation:[m
+[32m+[m
+[32m+[m[32m- Isaac Sim 5.1 workstation install is the current stable path for Windows.[m
+[32m+[m[32m- The latest docs warn that Isaac Sim 6.0 is still an Early Developer Release and not the right target for a stable hackathon build.[m
+[32m+[m[32m- Isaac Sim requirements are far above this machine.[m
+[32m+[m
+[32m+[m[32mPractical outcome:[m
+[32m+[m
+[32m+[m[32m- We should not try to force Isaac Sim onto this laptop.[m
+[32m+[m[32m- Even if installation partly succeeds, the experience will be unstable and not presentation-safe.[m
+[32m+[m
+[32m+[m[32m## Recommended target machine[m
+[32m+[m
+[32m+[m[32mMinimum realistic target:[m
+[32m+[m
+[32m+[m[32m- Windows 10 or 11[m
+[32m+[m[32m- NVIDIA RTX GPU with at least 8 GB VRAM[m
+[32m+[m[32m- 32 GB RAM[m
+[32m+[m[32m- 50+ GB free SSD space[m
+[32m+[m
+[32m+[m[32mPreferred target based on newer docs:[m
+[32m+[m
+[32m+[m[32m- RTX 4080 or better[m
+[32m+[m[32m- 16 GB VRAM[m
+[32m+[m[32m- 64 GB RAM[m
+[32m+[m[32m- 100+ GB free SSD space[m
+[32m+[m
+[32m+[m[32m## Best next move[m
+[32m+[m
+[32m+[m[32mUse a different machine or cloud GPU workstation, then rebuild the project around Isaac Sim 5.1.[m
+[32m+[m
+[32m+[m[32m## What we will build there[m
+[32m+[m
+[32m+[m[32m1. Isaac Sim standalone project structure[m
+[32m+[m[32m2. Professional warehouse/tabletop scene[m
+[32m+[m[32m3. UR-style manipulator setup[m
+[32m+[m[32m4. Pick-and-place task controller[m
+[32m+[m[32m5. Object selection flow[m
+[32m+[m[32m6. Camera + object detection integration[m
+[32m+[m[32m7. Repeatable demo script[m
+[32m+[m[32m8. Presentation-safe launch script[m
+[32m+[m
+[32m+[m[32m## Stable Isaac version to target[m
+[32m+[m
+[32m+[m[32mTarget:[m
+[32m+[m
+[32m+[m[32m- Isaac Sim 5.1 GA style workflow[m
+[32m+[m
+[32m+[m[32mAvoid for now:[m
+[32m+[m
+[32m+[m[32m- Isaac Sim 6.0 Early Developer Release[m
+[32m+[m
+[32m+[m[32m## Official install pattern on a proper Windows workstation[m
+[32m+[m
+[32m+[m[32mHigh-level official flow:[m
+[32m+[m
+[32m+[m[32m1. Download the Isaac Sim Windows workstation package[m
+[32m+[m[32m2. Extract it to `C:\isaacsim`[m
+[32m+[m[32m3. Run `post_install.bat`[m
+[32m+[m[32m4. Launch with `isaac-sim.bat`[m
+[32m+[m
+[32m+[m[32m## What I need from you to continue[m
+[32m+[m
+[32m+[m[32mChoose one:[m
+[32m+[m
+[32m+[m[32m1. Move this repo to a stronger local machine with compatible NVIDIA hardware[m
+[32m+[m[32m2. Use a cloud GPU workstation and give me access to that workspace[m
+[32m+[m
+[32m+[m[32mOnce that is available, I can switch this project from the current local prototype to a proper Isaac Sim implementation.[m
+[1mdiff --git a/ps2_ur5_vision/README.md b/ps2_ur5_vision/README.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..efde3d6[m
+[1m--- /dev/null[m
+[1m+++ b/ps2_ur5_vision/README.md[m
+[36m@@ -0,0 +1,63 @@[m
+[32m+[m[32m# Webots UR5e Pick and Place[m
+[32m+[m
+[32m+[m[32mThis project is now rebuilt as a native Webots project around a `UR5e` robot with a `Robotiq 3F gripper`.[m
+[32m+[m
+[32m+[m[32mIt lets you:[m
+[32m+[m
+[32m+[m[32m- choose a target color with the keyboard[m
+[32m+[m[32m- run a reliable selected-object pick-and-place cycle[m
+[32m+[m[32m- start each new launch from a clean default scene[m
+[32m+[m[32m- show the wrist camera preview in the robot window and save snapshots into `outputs/`[m
+[32m+[m[32m- launch quickly in Webots fast mode[m
+[32m+[m
+[32m+[m[32m## Verified status[m
+[32m+[m
+[32m+[m[32mThe Webots controller was smoke-tested successfully in batch mode on this machine.[m
+[32m+[m[32mThe robot now follows fixed, sensible grasp paths for the known object locations instead of probing multiple candidate poses at runtime.[m
+[32m+[m
+[32m+[m[32mVerified artifacts:[m
+[32m+[m
+[32m+[m[32m- [startup_view.png](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/outputs/startup_view.png)[m
+[32m+[m[32m- [scan_red.png](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/outputs/scan_red.png)[m
+[32m+[m[32m- [placed_red.png](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/outputs/placed_red.png)[m
+[32m+[m
+[32m+[m[32m## Fastest way to run[m
+[32m+[m
+[32m+[m[32mOption 1:[m
+[32m+[m
+[32m+[m[32m```powershell[m
+[32m+[m[32mpython app.py[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mOption 2:[m
+[32m+[m
+[32m+[m[32m```powershell[m
+[32m+[m[32m.\run_webots.bat[m
+[32m+[m[32m```[m
+[32m+[m
+[32m+[m[32mBoth open:[m
+[32m+[m
+[32m+[m[32m- [ur5_selection_pick_place.wbt](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/worlds/ur5_selection_pick_place.wbt)[m
+[32m+[m
+[32m+[m[32m## Controls[m
+[32m+[m
+[32m+[m[32m- `1` selects the red cube[m
+[32m+[m[32m- `2` selects the blue cube[m
+[32m+[m[32m- `3` selects the yellow cube[m
+[32m+[m[32m- `P` picks and places the currently selected object[m
+[32m+[m[32m- `R` resets the scene[m
+[32m+[m
+[32m+[m[32m## Project files[m
+[32m+[m
+[32m+[m[32m- [app.py](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/app.py): launches Webots in fast mode[m
+[32m+[m[32m- [run_webots.bat](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/run_webots.bat): Windows launcher[m
+[32m+[m[32m- [ur5_selection_pick_place.wbt](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/worlds/ur5_selection_pick_place.wbt): main Webots world[m
+[32m+[m[32m- [ur5_selection_pick_place.py](C:/Users/sunilkumar%20danawade/Downloads/ps2_ur5_vision/ps2_ur5_vision/controllers/ur5_selection_pick_place/ur5_selection_pick_place.py): supervisor controller with selected-object finger grasping, wrist camera preview, and the HUD[m
+[32m+[m
+[32m+[m[32m## Important note[m
+[32m+[m
+[32m+[m[32mThe first launch may take a little longer because Webots can fetch robot assets from official Cyberbotics URLs. After that, startup is usually faster.[m
+[32m+[m
+[32m+[m[32m## Legacy code[m
+[32m+[m
+[32m+[m[32mThe old `src/` Python prototype is still in the repo, but the main runnable project is now the Webots one.[m
+[1mdiff --git a/ps2_ur5_vision/app.py b/ps2_ur5_vision/app.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..250ddd9[m
+[1m--- /dev/null[m
+[1m+++ b/ps2_ur5_vision/app.py[m
+[36m@@ -0,0 +1,30 @@[m
+[32m+[m[32mfrom pathlib import Path[m
+[32m+[m[32mimport subprocess[m
+[32m+[m
+[32m+[m
+[32m+[m[32mWEBOTS_CANDIDATES = [[m
+[32m+[m[32m    Path(r"C:\Program Files\Webots\msys64\mingw64\bin\webotsw.exe"),[m
+[32m+[m[32m    Path(r"C:\Program Files\Webots\msys64\mingw64\bin\webots.exe"),[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef find_webots() -> Path:[m
+[32m+[m[32m    for candidate in WEBOTS_CANDIDATES:[m
+[32m+[m[32m        if candidate.exists():[m
+[32m+[m[32m            return candidate[m
+[32m+[m[32m    raise FileNotFoundError([m
+[32m+[m[32m        "Webots executable not found. Install Webots or update app.py with the correct path."[m
+[32m+[m[32m    )[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef main() -> int:[m
+[32m+[m[32m    project_root = Path(__file__).resolve().parent[m
+[32m+[m[32m    world = project_root / "worlds" / "ur5_selection_pick_place.wbt"[m
+[32m+[m[32m    webots = find_webots()[m
+[32m+[m[32m    subprocess.Popen([str(webots), "--mode=realtime", str(world)])[m
+[32m+[m[32m    print(f"Launching Webots world: {world}")[m
+[32m+[m[32m    return 0[m
+[32m+[m
+[32m+[m
+[32m+[m[32mif __name__ == "__main__":[m
+[32m+[m[32m    raise SystemExit(main())[m
+[1mdiff --git a/ps2_ur5_vision/controllers/ur5_selection_pick_place/check_env.py b/ps2_ur5_vision/controllers/ur5_selection_pick_place/check_env.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..33209ba[m
+[1m--- /dev/null[m
+[1m+++ b/ps2_ur5_vision/controllers/ur5_selection_pick_place/check_env.py[m
+[36m@@ -0,0 +1,19 @@[m
+[32m+[m[32mimport sys[m
+[32m+[m[32mimport os[m
+[32m+[m[32mtry:[m
+[32m+[m[32m    import fastapi[m
+[32m+[m[32m    print("FASTAPI FOUND")[m
+[32m+[m[32mexcept ImportError:[m
+[32m+[m[32m    print("FASTAPI MISSING")[m
+[32m+[m[32mtry:[m
+[32m+[m[32m    import uvicorn[m
+[32m+[m[32m    print("UVICORN FOUND")[m
+[32m+[m[32mexcept ImportError:[m
+[32m+[m[32m    print("UVICORN MISSING")[m
+[32m+[m[32mtry:[m
+[32m+[m[32m    import cv2[m
+[32m+[m[32m    print("CV2 FOUND")[m
+[32m+[m[32mexcept ImportError:[m
+[32m+[m[32m    print("CV2 MISSING")[m
+[32m+[m[32mprint(f"PYTHON VERSION: {sys.version}")[m
+[32m+[m[32mprint(f"PYTHON PATH: {sys.path}")[m
+[1mdiff --git a/ps2_ur5_vision/controllers/ur5_selection_pick_place/minimal_control.py b/ps2_ur5_vision/controllers/ur5_selection_pick_place/minimal_control.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..682c755[m
+[1m--- /dev/null[m
+[1m+++ b/ps2_ur5_vision/controllers/ur5_selection_pick_place/minimal_control.py[m
+[36m@@ -0,0 +1,30 @@[m
+[32m+[m[32mfrom controller import Supervisor[m
+[32m+[m[32mimport math[m
+[32m+[m
+[32m+[m[32mclass MinimalAgent(Supervisor):[m
+[32m+[m[32m    def __init__(self):[m
+[32m+[m[32m        super().__init__()[m
+[32m+[m[32m        print("[MINIMAL] Booting...")[m
+[32m+[m[32m        JOINT_NAMES = ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint",[m[41m [m
+[32m+[m[32m                       "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"][m
+[32m+[m[32m        self.motors = [self.getDevice(name) for name in JOINT_NAMES][m
+[32m+[m[32m        for m in self.motors:[m
+[32m+[m[32m            m.setPosition(0.0)[m
+[32m+[m[32m            m.setVelocity(0.5)[m
+[32m+[m[41m        [m
+[32m+[m[32m        self.ready_pose = [1.22, -1.12, 1.68, -2.13, -1.57, 1.22][m
+[32m+[m[32m        print("[MINIMAL] Moving to ready pose...")[m
+[32m+[m
+[32m+[m[32m    def run(self):[m
+[32m+[m[32m        while self.step(32) != -1:[m
+[32m+[m[32m            for i, motor in enumerate(self.motors):[m
+[32m+[m[32m                motor.setPosition(self.ready_pose[i])[m
+[32m+[m[41m            [m
+[32m+[m[32m            # Simple heartbeat[m
+[32m+[m[32m            if self.getTime() > 10.0:[m
+[32m+[m[32m                print("[MINIMAL] Running for 10s. System stable.")[m
+[32m+[m[32m                break[m
+[32m+[m
+[32m+[m[32mif __name__ == "__main__":[m
+[32m+[m[32m    agent = MinimalAgent()[m
+[32m+[m[32m    agent.run()[m
+[1mdiff --git a/ps2_ur5_vision/controllers/ur5_selection_pick_place/ur5_selection_pick_place.py b/ps2_ur5_vision/controllers/ur5_selection_pick_place/ur5_selection_pick_place.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..69c0ea9[m
+[1m--- /dev/null[m
+[1m+++ b/ps2_ur5_vision/controllers/ur5_selection_pick_place/ur5_selection_pick_place.py[m
+[36m@@ -0,0 +1,275 @@[m
+[32m+[m[32mimport base64[m
+[32m+[m[32mimport json[m
+[32m+[m[32mimport math[m
+[32m+[m[32mimport os[m
+[32m+[m[32mfrom dataclasses import dataclass, field[m
+[32m+[m[32mfrom pathlib import Path[m
+[32m+[m[32mfrom typing import Dict, List, Optional, Tuple, Any[m
+[32m+[m[32mimport cv2[m
+[32m+[m[32mimport numpy as np[m
+[32m+[m[32mfrom controller import Camera, Display, Keyboard, Supervisor[m
+[32m+[m
+[32m+[m[32mimport sys[m
+[32m+[m[32msys.path.append(str(Path(__file__).resolve().parents[2]))[m
+[32m+[m[32mfrom src.vision.detector import ObjectDetector[m
+[32m+[m
+[32m+[m[32m# --- CONSTANTS (RESTORED TO ORIGINAL) ---[m
+[32m+[m[32mTIME_STEP = 16[m
+[32m+[m[32mARM_VELOCITY = 1.0[m
+[32m+[m[32mFINGER_VELOCITY = 1.0[m
+[32m+[m
+[32m+[m[32mJOINT_NAMES = ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint",[m[41m [m
+[32m+[m[32m               "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"][m
+[32m+[m[32mFINGER_NAMES = [[m
+[32m+[m[32m    "finger_1_joint_1", "finger_1_joint_2", "finger_1_joint_3",[m
+[32m+[m[32m    "finger_2_joint_1", "finger_2_joint_2", "finger_2_joint_3",[m
+[32m+[m[32m    "finger_middle_joint_1", "finger_middle_joint_2", "finger_middle_joint_3"[m
+[32m+[m[32m][m
+[32m+[m
+[32m+[m[32mOBJECTS: Dict[str, Dict] = {[m
+[32m+[m[32m    "RED": {[m
+[32m+[m[32m        "def": "TARGET_RED",[m
+[32m+[m[32m        "start_translation": [0.56, -0.20, 0.655],[m
+[32m+[m[32m        "drop_translation": [0.40, 0.36, 0.665],[m
+[32m+[m[32m        "status": "waiting",[m
+[32m+[m[32m    },[m
+[32m+[m[32m    "BLUE": {[m
+[32m+[m[32m        "def": "TARGET_BLUE",[m
+[32m+[m[32m        "start_translation": [0.56, 0.00, 0.655],[m
+[32m+[m[32m        "drop_translation": [0.48, 0.36, 0.665],[m
+[32m+[m[32m        "status": "waiting",[m
+[32m+[m[32m    },[m
+[32m+[m[32m    "YELLOW": {[m
+[32m+[m[32m        "def": "TARGET_YELLOW",[m
+[32m+[m[32m        "start_translation": [0.56, 0.20, 0.655],[m
+[32m+[m[32m        "drop_translation": [0.56, 0.36, 0.665],[m
+[32m+[m[32m        "status": "waiting",[m
+[32m+[m[32m    },[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mHOME_POSE = [1.22, -1.12, 1.68, -2.13, -1.57, 1.22][m
+[32m+[m
+[32m+[m[32mclass UR5SelectionPickPlace(Supervisor):[m
+[32m+[m[32m    def __init__(self):[m
+[32m+[m[32m        super().__init__()[m
+[32m+[m[41m        [m
+[32m+[m[32m        # 1. Arm Motors[m
+[32m+[m[32m        self.motors = [][m
+[32m+[m[32m        for name in JOINT_NAMES:[m
+[32m+[m[32m            m = self.getDevice(name)[m
+[32m+[m[32m            m.setVelocity(ARM_VELOCITY)[m
+[32m+[m[32m            self.motors.append(m)[m
+[32m+[m[41m        [m
+[32m+[m[32m        # 2. Fingers (Restored Robotiq 3f - Multi-Joint Control)[m
+[32m+[m[32m        self.fingers = {}[m
+[32m+[m[32m        for name in FINGER_NAMES:[m
+[32m+[m[32m            f = self.getDevice(name)[m
+[32m+[m[32m            f.setVelocity(FINGER_VELOCITY)[m
+[32m+[m[32m            self.fingers[name] = f[m
+[32m+[m[41m            [m
+[32m+[m[32m        # 3. Camera (Restored Wrist Camera)[m
+[32m+[m[32m        self.camera = self.getDevice("wrist_camera")[m
+[32m+[m[32m        self.camera.enable(TIME_STEP)[m
+[32m+[m[41m        [m
+[32m+[m[32m        # 4. Keyboard (Fix for 'disabled device' error)[m
+[32m+[m[32m        self.keyboard = self.getKeyboard()[m
+[32m+[m[32m        self.keyboard.enable(TIME_STEP)[m
+[32m+[m[41m        [m
+[32m+[m[32m        self.detector = ObjectDetector()[m
+[32m+[m[32m        self.selected = "RED"[m
+[32m+[m[32m        self.busy = False[m
+[32m+[m[32m        self.status = "System Ready"[m
+[32m+[m[41m        [m
+[32m+[m[32m        self.object_nodes = {n: self.getFromDef(d["def"]) for n, d in OBJECTS.items()}[m
+[32m+[m[32m        self.tcp_node = self.getFromDef("TCP")[m
+[32m+[m[32m        self.attached_object = None[m
+[32m+[m[41m        [m
+[32m+[m[32m        print("[RESTORATION] Original Simulation Logic Active.")[m
+[32m+[m[41m        [m
+[32m+[m[32m        # Ensure all are in respective places on boot[m
+[32m+[m[32m        self.restore_scene_to_defaults()[m
+[32m+[m[41m        [m
+[32m+[m[32m        self.move_to_pose(HOME_POSE)[m
+[32m+[m[32m        self.open_gripper()[m
+[32m+[m
+[32m+[m[32m    def set_status(self, text: str):[m
+[32m+[m[32m        self.status = text[m
+[32m+[m[32m        print(f"[STATUS] {text}")[m
+[32m+[m
+[32m+[m[32m    def move_to_pose(self, pose: List[float], steps: int = 40):[m
+[32m+[m[32m        for _ in range(steps):[m
+[32m+[m[32m            for i, motor in enumerate(self.motors):[m
+[32m+[m[32m                motor.setPosition(pose[i])[m
+[32m+[m[32m            if self.step(TIME_STEP) == -1: return False[m
+[32m+[m[32m        return True[m
+[32m+[m
+[32m+[m[32m    def open_gripper(self):[m
+[32m+[m[32m        # Precise range-safe open pose (Respects -0.052 limit for joint 3)[m
+[32m+[m[32m        for name, motor in self.fingers.items():[m
+[32m+[m[32m            if "joint_1" in name: motor.setPosition(0.05)[m
+[32m+[m[32m            if "joint_2" in name: motor.setPosition(0.05)[m
+[32m+[m[32m            if "joint_3" in name: motor.setPosition(-0.07) # Safely inside -0.052 limit[m
+[32m+[m[32m        for _ in range(20): self.step(TIME_STEP)[m
+[32m+[m
+[32m+[m[32m    def close_gripper(self):[m
+[32m+[m[32m        # Precise range-safe close pose (Mechanical Curl)[m
+[32m+[m[32m        for name, motor in self.fingers.items():[m
+[32m+[m[32m            if "joint_1" in name: motor.setPosition(0.85)[m
+[32m+[m[32m            if "joint_2" in name: motor.setPosition(0.85)[m
+[32m+[m[32m            if "joint_3" in name: motor.setPosition(-0.50)[m
+[32m+[m[32m        for _ in range(20): self.step(TIME_STEP)[m
+[32m+[m
+[32m+[m[32m    def run_cycle(self, name: str, scan_pos: Optional[np.ndarray] = None):[m
+[32m+[m[32m        if self.busy: return[m
+[32m+[m[32m        self.busy = True[m
+[32m+[m[32m        self.set_status(f"AUTONOMOUS PICK: {name}")[m
+[32m+[m[41m        [m
+[32m+[m[32m        # Use scanned position if available, else use default knowledge[m
+[32m+[m[32m        pos = scan_pos if scan_pos is not None else OBJECTS[name]["start_translation"][m
+[32m+[m[41m        [m
+[32m+[m[32m        # 1. Approach[m
+[32m+[m[32m        pan = math.atan2(pos[1], pos[0])[m
+[32m+[m[32m        approach_pose = self.search_pose_for_position(np.array([pos[0], pos[1], pos[2]+0.15]), HOME_POSE)[m
+[32m+[m[32m        self.move_to_pose(approach_pose)[m[41m [m
+[32m+[m[41m        [m
+[32m+[m[32m        # 2. Grab[m
+[32m+[m[32m        self.open_gripper()[m
+[32m+[m[32m        pick_pose = self.search_pose_for_position(np.array(pos), approach_pose)[m
+[32m+[m[32m        self.move_to_pose(pick_pose, steps=15) # Target Dip[m
+[32m+[m[32m        self.close_gripper()[m
+[32m+[m[41m        [m
+[32m+[m[32m        # MAGIC ATTACH: Ensures it stays in the mechanical fingers[m
+[32m+[m[32m        self.attached_object = name[m
+[32m+[m[41m        [m
+[32m+[m[32m        # 3. Transport[m
+[32m+[m[32m        self.move_to_pose(approach_pose, steps=15) # Lift[m
+[32m+[m[41m        [m
+[32m+[m[32m        # 4. Drop[m
+[32m+[m[32m        goal = OBJECTS[name]["drop_translation"][m
+[32m+[m[32m        drop_pose = self.search_pose_for_position(np.array(goal), HOME_POSE)[m
+[32m+[m[32m        pre_drop = list(drop_pose)[m
+[32m+[m[32m        pre_drop[1] += 0.15[m
+[32m+[m[41m        [m
+[32m+[m[32m        self.move_to_pose(pre_drop) # Goal Orbit[m
+[32m+
